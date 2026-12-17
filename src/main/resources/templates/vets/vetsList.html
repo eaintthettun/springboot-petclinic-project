@@ -37,34 +37,34 @@ th:replace="~{fragments/layout::layout(~{::body},'vets')}">
 		
 		<!-- <span>
 			<a th:if="${currentPage>1}" th:href="@{'/owners?page=1'}"
-			title="First" class="fa fa-fast-backward">
+			title="First" class="fa-solid fa-backward-fast">
 			</a>
 			<span th:unless="${currentPage>1}" title="First"
-			class="fa fa-fast-backward">
+			class="fa-solid fa-backward-fast">
 			</span>
 		</span>	
 		<span>
 			<a th:if="${currentPage>1}" th:href="@{'/owners?page=__${currentPage-1}__'}"
-			title="Previous" class="fa fa-step-backward">
+			title="Previous" class="fa-solid fa-backward-step">
 			</a>
 			<span th:unless="${currentPage>1}" title="Previous"
-			class="fa fa-step-backward">
+			class="fa-solid fa-backward-step">
 			</span>
 		</span>	
 		<span>
 			<a th:if="${currentPage<totalPages}" th:href="@{'/owners?page=__${currentPage+1}__'}"
-			title="Next" class="fa fa-step-forward">
+			title="Next" class="fa-solid fa-forward-step">
 			</a>
 			<span th:unless="${currentPage<totalPages}" title="Next"
-			class="fa fa-step-forward">
+			class="fa-solid fa-forward-step">
 			</span>
 		</span>	
 		<span>
 			<a th:if="${currentPage<totalPages}" th:href="@{'/owners?page=__${totalPages}__'}"
-			title="Last" class="fa fa-fast-forward">
+			title="Last" class="fa-solid fa-forward-fast">
 			</a>
 			<span th:unless="${currentPage<totalPages}" title="Last"
-			class="fa fa-fast-forward">
+			class="fa-solid fa-forward-fast">
 			</span>
 		</span>	 -->
 	</div>

@@ -13,11 +13,11 @@
                 <input th:case="'date'" class="form-control" type="date" th:field="*{__${name}__}"/>
             </div>
           <span th:if="${valid}"
-            class="fa fa-ok form-control-feedback"
+            class="fa-solid fa-check form-control-feedback"
             aria-hidden="true"></span>
           <th:block th:if="${!valid}">
             <span
-              class="fa fa-remove form-control-feedback"
+              class="fa-solid fa-xmark form-control-feedback"
               aria-hidden="true"></span>
             <span class="help-inline" th:errors="*{__${name}__}">Error</span>
           </th:block>
