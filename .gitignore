@@ -1,6 +1,7 @@
 .mvn/
 .settings/
 target/
+.env
 .classpath
 .project
 HELP.md
