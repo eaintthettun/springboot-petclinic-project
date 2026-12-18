@@ -1,7 +1,5 @@
 package com.pet_clinic.sb_petclinic.model;
 
-import java.util.Set;
-
 import org.springframework.util.StringUtils;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;

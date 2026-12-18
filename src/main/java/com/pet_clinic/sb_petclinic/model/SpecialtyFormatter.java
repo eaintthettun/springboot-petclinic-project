@@ -2,7 +2,6 @@ package com.pet_clinic.sb_petclinic.model;
 
 import java.text.ParseException;
 import java.util.Collection;
-import java.util.List;
 import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +9,6 @@ import org.springframework.format.Formatter;
 import org.springframework.stereotype.Component;
 
 import com.pet_clinic.sb_petclinic.repository.SpecialtyRepository;
-import com.pet_clinic.sb_petclinic.repository.VetRepository;
 
 @Component
 public class SpecialtyFormatter implements Formatter<Specialty>{
