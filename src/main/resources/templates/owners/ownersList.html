@@ -2,17 +2,19 @@
 <html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout::layout(~{::body},'owners')}">
 <body>
 	<h2>Owners</h2>
-	<div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
+	<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
 		<form th:action="@{/owners/search}" method="get" id="search-owner-form" class="owner-search-form"
 			style="width: min(100%, 420px)">
 			<label class="visually-hidden" for="owner-last-name">Search by last name</label>
-			<div class="input-group">
+			<div class="d-flex align-items-center gap-2">
 				<input class="form-control" id="owner-last-name" name="lastName" type="search"
 					placeholder="Search by last name" />
-				<button type="submit" class="btn btn-primary">Search</button>
+				<button type="submit" class="btn btn-primary mb-2 p-2">Search</button>
 			</div>
 		</form>
-		<a class="btn btn-outline-primary" th:href="@{/owners/new}">Add new owner</a>
+		<div>
+			<a class="btn btn-outline-primary" th:href="@{/owners/new}">Add new owner</a>
+		</div>
 	</div>
 
 	<div class="table-responsive" th:if="${!#lists.isEmpty(listOwners)}">

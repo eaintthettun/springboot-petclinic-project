@@ -1,72 +1,56 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org"
-th:replace="~{fragments/layout::layout(~{::body},'vets')}">
+      th:replace="~{fragments/layout::layout(~{::body},'vets')}">
 <body>
-	<h2>Show Vets List</h2>
-	<table id="owners" class="table table-striped">
-	<thead>
-		<tr>
-			<th style="width:150px">Name</th>
-			<th style="width:200px">Specialties</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr th:each="vet:${vets}">
-			<td>
-				<a th:href="@{/vets/__${vet.id}__}" 
-				th:text="${vet.firstName+' '+vet.lastName}"></a>
-			</td>
-			<td>
-				<span th:each="s:${vet.specialties}"
-				th:text="${s.name+' '}"></span>
-				<span th:if="${vet.noOfSpecialties==0}">None</span>
-			</td>
-		</tr>
-	</tbody>
-	</table>
-	
-	<!-- this div works if total pages is greater than 1 -->
-	<div th:if="${totalPages>1}">
-		<span>Pages:</span>
-		<span>[</span>
-		<span th:each="i:${#numbers.sequence(1,totalPages)}">
-			<a th:if="${currentPage!=i}" th:href="@{'/vets?page='+${i}}">[[${i}]]</a>
-			<span th:unless="${currentPage!=i}">[[${i}]]</span>
-		</span>
-		<span>]</span>	
-		
-		<!-- <span>
-			<a th:if="${currentPage>1}" th:href="@{'/owners?page=1'}"
-			title="First" class="fa-solid fa-backward-fast">
-			</a>
-			<span th:unless="${currentPage>1}" title="First"
-			class="fa-solid fa-backward-fast">
-			</span>
-		</span>	
-		<span>
-			<a th:if="${currentPage>1}" th:href="@{'/owners?page=__${currentPage-1}__'}"
-			title="Previous" class="fa-solid fa-backward-step">
-			</a>
-			<span th:unless="${currentPage>1}" title="Previous"
-			class="fa-solid fa-backward-step">
-			</span>
-		</span>	
-		<span>
-			<a th:if="${currentPage<totalPages}" th:href="@{'/owners?page=__${currentPage+1}__'}"
-			title="Next" class="fa-solid fa-forward-step">
-			</a>
-			<span th:unless="${currentPage<totalPages}" title="Next"
-			class="fa-solid fa-forward-step">
-			</span>
-		</span>	
-		<span>
-			<a th:if="${currentPage<totalPages}" th:href="@{'/owners?page=__${totalPages}__'}"
-			title="Last" class="fa-solid fa-forward-fast">
-			</a>
-			<span th:unless="${currentPage<totalPages}" title="Last"
-			class="fa-solid fa-forward-fast">
-			</span>
-		</span>	 -->
-	</div>
+  <h2>Veterinarians</h2>
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <form th:action="@{/vets/search}" method="get" id="search-vet-form"
+          style="width: min(100%, 420px)">
+      <label class="visually-hidden" for="vet-last-name">Search by last name</label>
+      <div class="d-flex align-items-center gap-2">
+        <input class="form-control" id="vet-last-name" name="lastName" type="search"
+               placeholder="Search by last name" />
+        <button type="submit" class="btn btn-primary mb-2 p-2">Search</button>
+      </div>
+    </form>
+    <a class="btn btn-outline-primary" th:href="@{/vets/new}">Add veterinarian</a>
+  </div>
+
+  <div class="table-responsive" th:if="${!#lists.isEmpty(vets)}">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Specialties</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="vet : ${vets}">
+          <td>
+            <a th:href="@{/vets/{vetId}(vetId=${vet.id})}"
+               th:text="${vet.firstName + ' ' + vet.lastName}">Veterinarian name</a>
+          </td>
+          <td th:text="${vet.noOfSpecialties == 0 ? 'None' : #strings.listJoin(vet.specialties, ', ')}">Specialties</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p th:if="${#lists.isEmpty(vets)}">No veterinarians found.</p>
+
+  <nav th:if="${totalPages != null and totalPages > 1}" aria-label="Veterinarian list pages">
+    <div class="d-flex align-items-center justify-content-between">
+      <a class="btn btn-outline-secondary btn-sm" th:if="${currentPage > 1}"
+         th:href="@{/vets(page=${currentPage - 1})}">Previous</a>
+      <span class="btn btn-outline-secondary btn-sm disabled" th:unless="${currentPage > 1}">Previous</span>
+
+      <span th:text="|Page ${currentPage} of ${totalPages}|">Page 1 of 1</span>
+
+      <a class="btn btn-outline-secondary btn-sm" th:if="${currentPage < totalPages}"
+         th:href="@{/vets(page=${currentPage + 1})}">Next</a>
+      <span class="btn btn-outline-secondary btn-sm disabled" th:unless="${currentPage < totalPages}">Next</span>
+    </div>
+  </nav>
 </body>
 </html>
