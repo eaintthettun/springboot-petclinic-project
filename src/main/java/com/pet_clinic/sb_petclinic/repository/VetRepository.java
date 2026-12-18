@@ -9,7 +9,6 @@ import org.springframework.data.repository.Repository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.pet_clinic.sb_petclinic.model.Owner;
 import com.pet_clinic.sb_petclinic.model.Vet;
 
 public interface VetRepository extends Repository<Vet,Integer> {

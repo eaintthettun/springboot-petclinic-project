@@ -48,6 +48,7 @@ public class OwnerController {
 		model.addAttribute("totalItems", pageOwner.getTotalElements());
 		List<Owner> listOwners=pageOwner.getContent();
 		model.addAttribute("listOwners", listOwners);
+		model.addAttribute("owner",new Owner());
 		
 		return "owners/ownersList";
 	}
