@@ -14,7 +14,7 @@ th:replace="~{fragments/layout::layout(~{::body},'owners')}">
 		</tr>
 	</thead>
 	<tbody>
-		<tr th:each="owner:${listOwners}">
+		<tr th:each="owner:${listOwners}" class="p-3 mb-2 bg-light text-dark">
 			<td>
 				<a th:href="@{/owners/__${owner.id}__}" 
 				th:text="${owner.firstName+' '+owner.lastName}"></a>

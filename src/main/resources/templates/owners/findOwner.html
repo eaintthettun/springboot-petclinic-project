@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org"
 th:replace="~{fragments/layout::layout(~{::body},'owners')}">
 	<body>
-		<h2>FIND OWNERS</h2>
+		<h2>OWNERS</h2>
 		<form th:action="@{/owners/search}" method="get" th:object="${owner}"
 		class="form-horizontal" id="search-owner-form">
 			<div class="form-group">
@@ -20,13 +20,15 @@ th:replace="~{fragments/layout::layout(~{::body},'owners')}">
 				</div>
 			</div>
 		</form>
-		<form th:action="@{/owners}" method="get">
-			<div class="form-group">
-				<div class="col-sm-offset-2 col-sm-10">
-					<button type="submit" class="btn btn-primary"> All FIND</button>
-				</div>
-			</div>
-		</form>
+		<ul class="list-unstyled" th:if="${not #lists.isEmpty(owners)}">
+			<li th:each="owner : ${owners}">
+				<a th:href="@{/owners/{ownerId}(ownerId=${owner.id})}"
+				th:text="${owner.firstName} + ' ' + ${owner.lastName}">Owner Name</a>
+			</li>
+		</ul>
+		<div th:if="${#lists.isEmpty(owners)}">
+			<p>No owners found</p>
+		</div>
 		<a class="btn btn-primary" th:href="@{/owners/new}">Add new owner</a><br>
 	</body>
 

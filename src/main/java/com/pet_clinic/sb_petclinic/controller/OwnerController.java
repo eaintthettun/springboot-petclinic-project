@@ -41,10 +41,6 @@ public class OwnerController {
 		int recordPerPage=5;
 		Pageable pageable=PageRequest.of(page-1, recordPerPage);
 		Page<Owner> pageOwner=this.ownerRep.findAllByPaged(pageable);
-		//System.out.println("Total pages="+pageOwner.getTotalPages());
-		//System.out.println("Total items="+pageOwner.getTotalElements());
-		//retrieve not all items in the list. only retrieve records per page
-		//System.out.println("Total records per page="+pageOwner.getContent().size());
 		
 		model.addAttribute("currentPage", page);
 		System.out.println("Your current page="+page);
@@ -53,14 +49,7 @@ public class OwnerController {
 		List<Owner> listOwners=pageOwner.getContent();
 		model.addAttribute("listOwners", listOwners);
 		
-		
 		return "owners/ownersList";
-	}
-	
-	@GetMapping("/owners/find")
-	public String initFindForm(Map<String,Object> model) {
-		model.put("owner", new Owner());
-		return "owners/findOwner";
 	}
 	
 	@GetMapping("/owners/new")
