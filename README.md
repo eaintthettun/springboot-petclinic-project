@@ -13,6 +13,14 @@ A server-rendered pet clinic management application for owners, pets, veterinari
 - Load sample clinic records into MySQL on startup and render pages with Bootstrap and Font Awesome.
 - Provide localized messages in English, German, and Spanish.
 
+## System overview
+
+![PetClinic system overview](src/main/resources/static/resources/images/system_photo.png)
+
+## Database ER diagram
+
+![PetClinic database entity relationship diagram](src/main/resources/static/resources/images/petclinic%20ER-diagram_2026-12-18T08_47_11.367Z.png)
+
 ## Requirements
 
 - [JDK 17](https://adoptium.net/temurin/releases/?version=17) (the JDK includes the Java runtime and compiler)
@@ -54,8 +62,6 @@ spring.datasource.username=petclinic
 spring.datasource.password=choose-a-password
 ```
 
-Spring Boot loads this optional `.env` file on startup. If it is absent, the application defaults to `jdbc:mysql://localhost/petclinic` and the username/password `root`/`root`. Do not commit real passwords to the repository.
-
 On startup, Spring runs the MySQL schema and sample-data scripts from `src/main/resources/db/mysql/`. The `petclinic` database must exist first.
 
 ## Build and run
@@ -68,11 +74,6 @@ mvn spring-boot:run
 
 When startup completes, open [http://localhost:8080](http://localhost:8080). Stop the application with `Ctrl+C` in the terminal.
 
-To build and run the tests without starting the web server:
-
-```powershell
-mvn clean verify
-```
 
 The application entry point is `src/main/java/com/pet_clinic/sb_petclinic/SbPetclinicApplication.java`; Maven compiles and runs it for you.
 
