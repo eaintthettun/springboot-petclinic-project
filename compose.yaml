@@ -1,0 +1,19 @@
+# docker compose file solve the problem of manually re-building the image again when new code is added. 
+services:
+  petclinic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sb-petclinic:1.0
+    container_name: petclinic
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+# docker compose up -d --build
+
+# - up — creates and starts the container.
+# - -d — runs in the background.
+# - --build — builds the Docker image before starting.

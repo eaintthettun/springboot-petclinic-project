@@ -74,31 +74,14 @@ mvn spring-boot:run
 
 When startup completes, open [http://localhost:8080](http://localhost:8080). Stop the application with `Ctrl+C` in the terminal.
 
-## Docker and Render
+## Docker compose
 
-Build and run the image locally:
-
-```powershell
-docker build -t springboot-petclinic .
-docker run --rm -p 8080:8080 `
-  -e SPRING_DATASOURCE_URL="jdbc:mysql://HOST:PORT/railway" `
-  -e SPRING_DATASOURCE_USERNAME="root" `
-  -e SPRING_DATASOURCE_PASSWORD="your-password" `
-  springboot-petclinic
-```
-
-In Render, create a Web Service using the Docker runtime and set these environment variables:
-
-```text
-SPRING_DATASOURCE_URL=jdbc:mysql://PUBLIC_HOST:PUBLIC_PORT/railway
-SPRING_DATASOURCE_USERNAME=root
-SPRING_DATASOURCE_PASSWORD=your-database-password
-```
-
-Render supplies `PORT` automatically. The application reads `PORT` and listens on that port.
-
-
-The application entry point is `src/main/java/com/pet_clinic/sb_petclinic/SbPetclinicApplication.java`; Maven compiles and runs it for you.
+- If you want to create a docker image, run ```docker build -t sb-petclinic:1.0 .```
+- If you want to create a container from image, run ```docker run -d -p 8080:8080 --env-file .env --name petclinic sb-petclinic:1.0```
+- run ```docker compose up -d --build``` whenever there is new code changes
+     - up — creates and starts the container.
+     - -d — runs in the background.
+     - --build — builds the Docker image before starting.
 
 ## Main technologies
 
