@@ -2,6 +2,8 @@
 
 A server-rendered pet clinic management application for owners, pets, veterinarians, specialties, and visits. It uses Spring Boot, Java, Thymeleaf, Spring Data JPA, and MySQL.
 
+## Live demo - https://springboot-petclinic-1-0.onrender.com/
+
 ## Features
 
 - Search for pet owners and veterinarians, view their details, and create or edit their records.
