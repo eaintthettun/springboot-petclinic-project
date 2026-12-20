@@ -83,6 +83,10 @@ When startup completes, open [http://localhost:8080](http://localhost:8080). Sto
      - -d — runs in the background.
      - --build — builds the Docker image before starting.
 
+## Pushing the image to docker hub
+- ```docker tag sb-petclinic:1.0 eaintthettun/springboot-petclinic:1.0``` where sb-petclinic:1.0=image_name:tag & eaintthettun/springboot-petclinic:1.0=docker_hub_username/dockerhub_repo_name:tag
+- to push the image to docker repo, run ```docker push eaintthettun/springboot-petclinic:1.0```
+
 ## Main technologies
 
 - Java 17 and Spring Boot 4.2.0
